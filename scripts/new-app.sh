@@ -34,9 +34,10 @@ cd "$DEST"
 echo "==> Renaming com.mohit.template -> $PKG, 'Template App' -> '$NAME'"
 SRC=android/app/src/main/java
 NEWDIR=$SRC/$(echo "$PKG" | tr . /)
-mkdir -p "$(dirname "$NEWDIR")"
-mv $SRC/com/mohit/template "$NEWDIR.tmp" && rm -rf $SRC/com/mohit 2>/dev/null || true
-mkdir -p "$(dirname "$NEWDIR")" && mv "$NEWDIR.tmp" "$NEWDIR"
+STAGE=$(mktemp -d)
+mv $SRC/com/mohit/template "$STAGE/code"
+rm -rf "$SRC/com"
+mkdir -p "$(dirname "$NEWDIR")" && mv "$STAGE/code" "$NEWDIR" && rmdir "$STAGE"
 find android -type f \( -name '*.kt' -o -name '*.kts' -o -name '*.xml' \) -print0 |
   xargs -0 sed -i -e "s/com\.mohit\.template/$PKG/g" -e "s/Template App/$NAME/g" \
                   -e "s#MohitBurkule/android-app-template#$OWNER/$SLUG#g"
