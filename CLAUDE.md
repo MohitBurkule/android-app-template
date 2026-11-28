@@ -6,5 +6,5 @@
 - Releases are only made by CI (`build-N` tags). Don't hand-upload APKs; don't change the signing key alias (`release`).
 - The signing key lives in `~/.config/<repo-slug>/release.p12` + `release.pass`; never commit it.
 - Replace the placeholder adaptive icon (res/drawable/ic_launcher_*.xml) with real artwork.
-- Keep the Updater + UpdateCard in every app; show `UpdateCard(always = true)` on a settings screen.
+- Keep the Updater + UpdateCard in every app; apps auto-install newer builds on launch (keep that LaunchedEffect); show `UpdateCard(always = true)` on a settings screen.
 - Local compile check: `cd android && ./gradlew assembleDebug` (JDK/SDK may live in `~/android-tools`).

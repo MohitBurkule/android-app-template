@@ -20,6 +20,9 @@ import androidx.compose.ui.unit.dp
 import com.mohit.template.BuildConfig
 import com.mohit.template.R
 import com.mohit.template.update.UpdateCard
+import com.mohit.template.update.Updater
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,6 +39,12 @@ fun AppTheme(content: @Composable () -> Unit) {
 
 @Composable
 fun Home() {
+    val ctx = LocalContext.current
+    // Auto-update: install a newer CI build as soon as the app starts (silent on Android 12+ after the first approval)
+    LaunchedEffect(Unit) {
+        val r = Updater.check(ctx) ?: return@LaunchedEffect
+        if (Updater.canInstall(ctx)) Updater.install(ctx, r.apkUrl) else Updater.openInstallPermission(ctx)
+    }
     Scaffold { pad ->
         Column(
             Modifier.fillMaxSize().padding(pad).padding(16.dp),
